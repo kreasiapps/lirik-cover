@@ -33,8 +33,8 @@ python3 -m http.server 8000
 - **Panel detail artis**: genre, era aktif, dan deskripsi singkat artis terpilih; rincian alat musik/vokal/chord dasar/mastering tersedia pada hasil export `.txt`
 - **Blend dua artis**: padukan gaya artis utama dengan pengaruh sekunder artis lain
 - **3 format prompt**:
-  - *Singkat EN* — satu paragraf ringkas Bahasa Inggris untuk kolom Style di Suno/Udio, dipadatkan otomatis agar tidak melewati 500 karakter (info terpenting di depan: genre → mood → tempo → instrumen → vokal → tema Natal → chord → mastering; kata berulang dibuang dan pengaruh blend diringkas)
-  - *Lengkap EN* — prompt detail terstruktur Bahasa Inggris, terbagi per bagian (Instruments, Vocals, Basic Chords, Tempo & Mood, Christmas Theme Addition, Audio Mastering, Signature, Avoid); nama negara, era, dan tag umum diterjemahkan ke Bahasa Inggris
+  - *Singkat EN* — satu paragraf ringkas Bahasa Inggris untuk kolom Style di Suno/Udio, dipadatkan otomatis agar tidak melewati 500 karakter (info terpenting di depan: genre → mood → tempo → instrumen → vokal → tema Natal → chord → mastering; kata berulang dibuang dan pengaruh blend diringkas), diikuti blok Writing Style sebagai paragraf terpisah bila aktif
+  - *Lengkap EN* — prompt detail terstruktur Bahasa Inggris, terbagi per bagian (Instruments, Vocals, Basic Chords, Tempo & Mood, Christmas Theme Addition, Audio Mastering, Signature, Avoid, Writing Style); nama negara, era, dan tag umum diterjemahkan ke Bahasa Inggris
   - *Lengkap ID* — prompt detail terstruktur Bahasa Indonesia dengan pembagian bagian yang sama
 - **Opsi vokal**: sesuai artis, Bahasa Indonesia, Bahasa Inggris, atau instrumental murni
 - **Gender penyanyi**: sesuai artis, wanita, pria, duet pria–wanita, atau grup campuran (wanita/pria menimpa gender artis beserta jenis suaranya bila berlawanan)
@@ -42,7 +42,8 @@ python3 -m http.server 8000
 - **Mood tambahan**: enerjik, melankolis, ceria, intim/akustik, gelap sinematik, epik, sedih, marah, bahagia, jatuh cinta, patah hati
 - **Toggle bagian prompt**: alat musik / vokal / chord dasar / mastering / tempo bisa diaktifkan-dimatiikan
 - **Prompt tambahan tema Natal**: switch on/off di bagian *Atur Prompt* (nonaktif secara default) dengan enam pilihan gaya — Natal hangat, akustik, pop ceria, jazz lounge, megah, dan Tahun Baru; bila aktif, tambahan tema Natal dimasukkan ke hasil akhir prompt di semua format, ikut tersalin dan ter-export
-- **Salin & export**: tombol *Salin Prompt* dan unduh `.txt` (prompt + rincian gaya, termasuk format yang dipilih dan gaya Natal bila aktif)
+- **Writing Style anti-klise AI**: checkbox *Writing Style (anti-klise AI)* di bagian *Sertakan dalam prompt* (aktif secara default); bila aktif, blok instruksi penulisan lirik (fokus konflik emosional/dialog/aksi nyata, hindari objek klise khas AI seperti neon lights/shadows/echoes/blue cups/kitchen sinks, hindari metafora berlebihan dan rima paksa AABB) disertakan verbatim di akhir setiap hasil prompt semua format, ikut tersalin dan ter-export. Di format Singkat EN blok ini jadi paragraf terpisah setelah baris style agar style tetap ≤500 karakter (penghitung menampilkan karakter style dan total); otomatis dilewati saat vokal dipilih Instrumental
+- **Salin & export**: tombol *Salin Prompt* dan unduh `.txt` (prompt + rincian gaya, termasuk format yang dipilih, Writing Style, dan gaya Natal bila aktif)
 - **Acak artis** untuk inspirasi spontan
 - **Kotak saran artis**: pengunjung bisa mengirim saran nama artis/band lewat WhatsApp (terbuka di wa.me dengan pesan terisi otomatis); kotak ini tampil sebagai panel tersendiri di bagian bawah, di bawah panel hasil prompt
 
